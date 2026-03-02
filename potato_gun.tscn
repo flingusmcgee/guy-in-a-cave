@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://qpbqleuphh72"]
+
+[ext_resource type="Script" uid="uid://cq6id4dnjd08l" path="res://potato_gun.gd" id="1_30knx"]
+[ext_resource type="Texture2D" uid="uid://be7l50yqcxqb8" path="res://Silly_Placeholders.png" id="2_dp2mo"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_162le"]
+atlas = ExtResource("2_dp2mo")
+region = Rect2(64, 16, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vrygg"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_162le")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="potato_gun" type="Node2D" unique_id=1489261401]
+script = ExtResource("1_30knx")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=649028964]
+position = Vector2(41, 0)
+rotation = 1.5707964
+scale = Vector2(3.6, 3.6)
+sprite_frames = SubResource("SpriteFrames_vrygg")
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=1259200656]
+
+[node name="Timer" type="Timer" parent="." unique_id=858811933]

@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://4vlfbrso6s2j"]
+
+[ext_resource type="FontFile" uid="uid://cfq4hjyag42nk" path="res://Stacked pixel.ttf" id="1_lohrh"]
+[ext_resource type="Script" uid="uid://crl4n4omlvcb" path="res://label_timer.gd" id="2_gh0fq"]
+
+[sub_resource type="Theme" id="Theme_iifgy"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_qi2p4"]
+font = ExtResource("1_lohrh")
+font_size = 40
+font_color = Color(1, 0, 0, 1)
+outline_size = 8
+shadow_size = 14
+shadow_color = Color(0, 0, 0, 0.77254903)
+
+[node name="HealthLabel" type="Label" unique_id=2130352024]
+z_index = 999
+offset_left = -18.0
+offset_top = -61.0
+offset_right = 19.0
+offset_bottom = -6.0
+theme = SubResource("Theme_iifgy")
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.7529412)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("1_lohrh")
+theme_override_font_sizes/font_size = 38
+label_settings = SubResource("LabelSettings_qi2p4")
+script = ExtResource("2_gh0fq")
+
+[node name="LabelTimer" type="Timer" parent="." unique_id=991727893]
+wait_time = 0.5
+one_shot = true

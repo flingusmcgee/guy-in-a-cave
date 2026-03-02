@@ -1,0 +1,146 @@
+[gd_scene format=3 uid="uid://d0xxlrcnwik5c"]
+
+[ext_resource type="Script" uid="uid://deqjeejo5rtyk" path="res://player.gd" id="1_4flbx"]
+[ext_resource type="Texture2D" uid="uid://5mo7xphdj8cv" path="res://u.png" id="2_i3pqv"]
+[ext_resource type="Texture2D" uid="uid://b0r10x8ljn0a5" path="res://black-circle-fade-background-dh01n2m1we8k6t8o.png" id="3_hqtel"]
+[ext_resource type="FontFile" uid="uid://cfq4hjyag42nk" path="res://Stacked pixel.ttf" id="3_i3pqv"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_4flbx"]
+friction = 0.0
+bounce = 0.03
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hqtel"]
+atlas = ExtResource("2_i3pqv")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sweqy"]
+atlas = ExtResource("2_i3pqv")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2hs0m"]
+atlas = ExtResource("2_i3pqv")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hqtel"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hqtel")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sweqy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2hs0m")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_sweqy"]
+blend_mode = 4
+light_mode = 1
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4flbx"]
+height = 58.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_onrkg"]
+radius = 119.0042
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_i3pqv"]
+radius = 13.0
+height = 62.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_hqtel"]
+font = ExtResource("3_i3pqv")
+font_size = 32
+font_color = Color(0, 0.95686275, 0.827451, 1)
+outline_size = 8
+shadow_size = 13
+shadow_color = Color(0, 0, 0, 0.3254902)
+
+[sub_resource type="Theme" id="Theme_i3pqv"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hqtel"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sweqy"]
+bg_color = Color(0.87159896, 0.0014907296, 0.0008174527, 1)
+
+[node name="Player" type="RigidBody2D" unique_id=555624969]
+process_priority = 10
+y_sort_enabled = true
+collision_mask = 3
+mass = 0.611
+physics_material_override = SubResource("PhysicsMaterial_4flbx")
+lock_rotation = true
+contact_monitor = true
+max_contacts_reported = 1000
+script = ExtResource("1_4flbx")
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=907209068]
+position = Vector2(0, -4.500003)
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_hqtel")
+animation = &"walk"
+frame_progress = 0.79368776
+
+[node name="Sprite2D" type="Sprite2D" parent="Sprite2D" unique_id=1835299049]
+z_index = -1
+material = SubResource("CanvasItemMaterial_sweqy")
+position = Vector2(-1.2698413, 7.6190476)
+scale = Vector2(0.046551462, 0.03261267)
+texture = ExtResource("3_hqtel")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1944865668]
+position = Vector2(0, -2)
+shape = SubResource("CapsuleShape2D_4flbx")
+
+[node name="Collection" type="Area2D" parent="." unique_id=1731536188]
+collision_layer = 256
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Collection" unique_id=1879433977]
+shape = SubResource("CircleShape2D_onrkg")
+
+[node name="Damage" type="Area2D" parent="." unique_id=1525787253]
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Damage" unique_id=840534064]
+shape = SubResource("CapsuleShape2D_i3pqv")
+
+[node name="XP" type="Label" parent="." unique_id=1038888906]
+z_index = 999
+offset_left = -77.0
+offset_top = -79.0
+offset_right = 73.0
+offset_bottom = -19.0
+text = "0"
+label_settings = SubResource("LabelSettings_hqtel")
+
+[node name="HEALTH" type="ProgressBar" parent="." unique_id=782921781]
+z_index = 999
+offset_left = -76.0
+offset_top = 44.0
+offset_right = 77.0
+offset_bottom = 57.0
+theme = SubResource("Theme_i3pqv")
+theme_override_styles/background = SubResource("StyleBoxFlat_hqtel")
+theme_override_styles/fill = SubResource("StyleBoxFlat_sweqy")
+max_value = 230.0
+show_percentage = false
+
+[node name="ImmuneTimer" type="Timer" parent="." unique_id=623315763]
+wait_time = 0.2
+one_shot = true
+
+[node name="RegenTimer" type="Timer" parent="." unique_id=1381752014]
+one_shot = true
+
+[connection signal="body_entered" from="Damage" to="." method="_on_damage_body_entered"]

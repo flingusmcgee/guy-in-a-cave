@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://bfhahxsuoaoe1"]
+
+[ext_resource type="Script" uid="uid://dsmsylupdugfq" path="res://xp.gd" id="1_1jxo8"]
+[ext_resource type="Texture2D" uid="uid://be7l50yqcxqb8" path="res://Silly_Placeholders.png" id="1_kl4lw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1jxo8"]
+atlas = ExtResource("1_kl4lw")
+region = Rect2(128, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gxxb8"]
+atlas = ExtResource("1_kl4lw")
+region = Rect2(128, 16, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_u5lu8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1jxo8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gxxb8")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0x2oi"]
+
+[node name="XP" type="Area2D" unique_id=838061457 groups=["collectables"]]
+z_index = -1
+scale = Vector2(3, 3)
+collision_mask = 257
+script = ExtResource("1_1jxo8")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1963136229]
+sprite_frames = SubResource("SpriteFrames_u5lu8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=612306914]
+shape = SubResource("CircleShape2D_0x2oi")
+
+[node name="Timer" type="Timer" parent="." unique_id=311216689]
+wait_time = 1.48
+one_shot = true
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="area_exited" from="." to="." method="_on_area_exited"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

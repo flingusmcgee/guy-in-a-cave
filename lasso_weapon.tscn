@@ -1,0 +1,119 @@
+[gd_scene format=3 uid="uid://cq3b7t1rgf2h1"]
+
+[ext_resource type="Script" uid="uid://wcwqcmw70ddj" path="res://melee_weapon.gd" id="1_k2taf"]
+[ext_resource type="Texture2D" uid="uid://pid58wt72hth" path="res://weapons_new2_sword_swing2.png" id="2_ns58v"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bf788"]
+atlas = ExtResource("2_ns58v")
+region = Rect2(0, 0, 64, 74)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nkgsc"]
+atlas = ExtResource("2_ns58v")
+region = Rect2(64, 0, 64, 74)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m4m42"]
+atlas = ExtResource("2_ns58v")
+region = Rect2(128, 0, 64, 74)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ox8lu"]
+atlas = ExtResource("2_ns58v")
+region = Rect2(192, 0, 64, 74)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5w7k1"]
+atlas = ExtResource("2_ns58v")
+region = Rect2(256, 0, 64, 74)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5xe8m"]
+atlas = ExtResource("2_ns58v")
+region = Rect2(320, 0, 64, 74)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hcm5n"]
+atlas = ExtResource("2_ns58v")
+region = Rect2(384, 0, 64, 74)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fpejh"]
+atlas = ExtResource("2_ns58v")
+region = Rect2(448, 0, 64, 74)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_besev"]
+atlas = ExtResource("2_ns58v")
+region = Rect2(512, 0, 64, 74)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_upww3"]
+atlas = ExtResource("2_ns58v")
+region = Rect2(576, 0, 64, 74)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lxtgo"]
+atlas = ExtResource("2_ns58v")
+region = Rect2(640, 0, 64, 74)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_38uwv"]
+atlas = ExtResource("2_ns58v")
+region = Rect2(704, 0, 64, 74)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mcp78"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bf788")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nkgsc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m4m42")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ox8lu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5w7k1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5xe8m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hcm5n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fpejh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_besev")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_upww3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lxtgo")
+}, {
+"duration": 10.0,
+"texture": SubResource("AtlasTexture_38uwv")
+}],
+"loop": true,
+"name": &"default",
+"speed": 35.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eexim"]
+size = Vector2(62.083324, 2.5)
+
+[node name="Lasso Weapon" type="Node2D" unique_id=1923800588]
+script = ExtResource("1_k2taf")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1803812136]
+position = Vector2(3, -1)
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_mcp78")
+frame = 9
+frame_progress = 0.017691545
+
+[node name="Melee" type="Area2D" parent="." unique_id=69958762]
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Melee" unique_id=281841134]
+position = Vector2(73.5, 0)
+scale = Vector2(2.6, 2.6)
+shape = SubResource("RectangleShape2D_eexim")
+
+[connection signal="body_entered" from="Melee" to="." method="_on_melee_body_entered"]

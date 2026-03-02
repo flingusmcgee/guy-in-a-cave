@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://s1i7xkjgv0mr"]
+
+[ext_resource type="Script" uid="uid://b1hucdniyvy1" path="res://death_particles.gd" id="1_drk02"]
+
+[sub_resource type="Gradient" id="Gradient_dlw5w"]
+colors = PackedColorArray(0.34901962, 0.75686276, 0.20784314, 0.40392157, 0.27870086, 0.2205765, 0, 0.20784314)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_dlw5w"]
+gradient = SubResource("Gradient_dlw5w")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_c73c5"]
+particle_flag_disable_z = true
+spread = 180.0
+initial_velocity_max = 79.299995
+angular_velocity_min = -1.6093254e-05
+angular_velocity_max = -1.6093254e-05
+radial_velocity_min = -2.2351742e-05
+radial_velocity_max = -2.2351742e-05
+gravity = Vector3(19.45, 0, 0)
+linear_accel_min = 3.0799978
+linear_accel_max = 3.0799978
+radial_accel_min = -2.2351742e-06
+radial_accel_max = -2.2351742e-06
+scale_min = 0.0
+scale_max = 10.0
+color_ramp = SubResource("GradientTexture1D_dlw5w")
+hue_variation_min = -0.030000022
+hue_variation_max = 0.029999977
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_drk02"]
+particle_flag_disable_z = true
+spread = 180.0
+initial_velocity_max = 79.299995
+angular_velocity_min = -1.6093254e-05
+angular_velocity_max = -1.6093254e-05
+radial_velocity_min = -2.2351742e-05
+radial_velocity_max = -2.2351742e-05
+gravity = Vector3(19.45, 0, 0)
+linear_accel_min = 3.0799978
+linear_accel_max = 3.0799978
+radial_accel_min = -2.2351742e-06
+radial_accel_max = -2.2351742e-06
+scale_min = 0.0
+scale_max = 10.0
+color = Color(0, 0, 0, 1)
+color_ramp = SubResource("GradientTexture1D_dlw5w")
+hue_variation_min = -0.030000022
+hue_variation_max = 0.029999977
+
+[node name="Node2D" type="Node2D" unique_id=826835586]
+script = ExtResource("1_drk02")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=118517620]
+z_index = -1
+scale = Vector2(4, 4)
+amount = 100
+lifetime = 0.4
+explosiveness = 0.65
+process_material = SubResource("ParticleProcessMaterial_c73c5")
+
+[node name="GPUParticles2D2" type="GPUParticles2D" parent="." unique_id=459921926]
+z_index = -1
+scale = Vector2(4, 4)
+amount = 14
+lifetime = 0.4
+explosiveness = 0.65
+process_material = SubResource("ParticleProcessMaterial_drk02")
+
+[node name="Timer" type="Timer" parent="." unique_id=1897045815]
+wait_time = 0.32
+one_shot = true
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

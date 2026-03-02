@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://4mqymrypm42n"]
+
+[ext_resource type="Script" uid="uid://61fhfj22xay5" path="res://projectile.gd" id="1_a85iw"]
+[ext_resource type="Script" uid="uid://8vmuww3kmf58" path="res://trail.gd" id="2_qxf0c"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_akgne"]
+radius = 5.0
+height = 10.0
+
+[sub_resource type="Curve" id="Curve_qxf0c"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[node name="projectile" type="Area2D" unique_id=969083305]
+collision_mask = 3
+script = ExtResource("1_a85iw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1358268237]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_akgne")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1841813852]
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=1717743107]
+z_index = 1000
+position = Vector2(-1.0000001, 1.0000001)
+scale = Vector2(0.8026667, 0.81195337)
+color = Color(0, 0, 0, 1)
+polygon = PackedVector2Array(-3, 4, -6, -1, -3, -6, 2, -8, 6, -6, 9, -1, 6, 4, 2, 6)
+
+[node name="Trail2D" type="Line2D" parent="." unique_id=478348867]
+show_behind_parent = true
+width_curve = SubResource("Curve_qxf0c")
+script = ExtResource("2_qxf0c")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
